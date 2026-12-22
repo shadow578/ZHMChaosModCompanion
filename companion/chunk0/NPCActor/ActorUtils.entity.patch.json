@@ -328,7 +328,10 @@
 						"m_nPriority": { "type": "int32", "value": 12500 }
 					},
 					"inputCopying": {
-						"Start": { "Pick": ["cafe18fd703dbd31"] }
+						"AddActor": { "AddActor": ["cafe18fd703dbd31"] },
+						"RemoveActor": {
+							"RemoveActor": ["cafe18fd703dbd31"]
+						}
 					}
 				}
 			]
@@ -346,10 +349,6 @@
 							"type": "TArray<SEntityTemplateReference>",
 							"value": ["cafe2878ddcb44d2"],
 							"postInit": true
-						},
-						"m_aActors": {
-							"type": "TArray<SEntityTemplateReference>",
-							"value": ["0594561be5ddfb63"]
 						},
 						"m_bOnlyLivingActors": {
 							"type": "bool",
