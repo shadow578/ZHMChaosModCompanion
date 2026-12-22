@@ -308,6 +308,56 @@
 					}
 				}
 			]
+		},
+		{
+			"AddEntity": [
+				"cafe2878ddcb44d2",
+				{
+					"parent": "cafebd12f278a4a2",
+					"name": "ActorPickerEffectDrama_Simple",
+					"factory": "[modules:/zactorpickereffectdrama.class].pc_entitytype",
+					"blueprint": "[modules:/zactorpickereffectdrama.class].pc_entityblueprint",
+					"properties": {
+						"m_pDramaTemplate": {
+							"type": "ZRuntimeResourceID",
+							"value": {
+								"resource": "[assembly:/_pro/design/gamecore/deatheffects.template?/deathanimstand_burn.entitytemplate].pc_entitytemplate",
+								"flag": "5F"
+							}
+						},
+						"m_nPriority": { "type": "int32", "value": 12500 }
+					},
+					"inputCopying": {
+						"Start": { "Pick": ["cafe18fd703dbd31"] }
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe18fd703dbd31",
+				{
+					"parent": "cafe2878ddcb44d2",
+					"name": "ActorPicker_Self",
+					"factory": "[modules:/zactorpicker.class].pc_entitytype",
+					"blueprint": "[modules:/zactorpicker.class].pc_entityblueprint",
+					"properties": {
+						"m_aEnterEffects": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": ["cafe2878ddcb44d2"],
+							"postInit": true
+						},
+						"m_aActors": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": ["0594561be5ddfb63"]
+						},
+						"m_bOnlyLivingActors": {
+							"type": "bool",
+							"value": false
+						}
+					}
+				}
+			]
 		}
 	],
 	"patchVersion": 6
