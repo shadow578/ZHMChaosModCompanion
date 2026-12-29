@@ -1,6 +1,6 @@
 {
 	"factory": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entitytype",
-	"blueprint": "00E0E04D7D8104C7",
+	"blueprint": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entityblueprint",
 	"subType": "template",
 	"rootEntity": "000000000000f000",
 	"subEntities": {

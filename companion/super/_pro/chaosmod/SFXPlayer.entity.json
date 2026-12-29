@@ -1,6 +1,6 @@
 {
 	"factory": "[assembly:/_pro/chaosmod/sfxplayer.entitytemplate].pc_entitytype",
-	"blueprint": "000398BCCE555350",
+	"blueprint": "[assembly:/_pro/chaosmod/sfxplayer.entitytemplate].pc_entityblueprint",
 	"subType": "template",
 	"rootEntity": "000000000000f000",
 	"subEntities": {
