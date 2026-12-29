@@ -18,7 +18,9 @@
 								"type": "string",
 								"enum": ["add", "replace", "test"]
 							},
-							"value": { "description": "The value to add, replace or test." }
+							"value": {
+								"description": "The value to add, replace or test."
+							}
 						}
 					},
 					{
@@ -26,7 +28,11 @@
 						"required": ["op", "path"],
 						"properties": {
 							"path": { "type": "string" },
-							"op": { "description": "The operation to perform.", "type": "string", "enum": ["remove"] }
+							"op": {
+								"description": "The operation to perform.",
+								"type": "string",
+								"enum": ["remove"]
+							}
 						}
 					},
 					{
@@ -34,7 +40,11 @@
 						"required": ["from", "op", "path"],
 						"properties": {
 							"path": { "type": "string" },
-							"op": { "description": "The operation to perform.", "type": "string", "enum": ["move", "copy"] },
+							"op": {
+								"description": "The operation to perform.",
+								"type": "string",
+								"enum": ["move", "copy"]
+							},
 							"from": {
 								"type": "string",
 								"description": "A JSON Pointer path pointing to the location to move/copy from."

@@ -2,7 +2,9 @@
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
 	"patternProperties": {
-		"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$": { "$ref": "#/definitions/RepositoryItem" }
+		"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$": {
+			"$ref": "#/definitions/RepositoryItem"
+		}
 	},
 	"additionalProperties": false,
 	"definitions": {
@@ -45,12 +47,21 @@
 				"ItemHandsUse": { "type": "string" },
 				"ItemType": { "type": "string" },
 				"MugshotTransformation": { "type": "string" },
-				"OnlineTraits": { "type": "array", "items": { "type": "string" } },
+				"OnlineTraits": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"Runtime": { "type": "string" },
 				"Title": { "type": "string" },
-				"AdditionalKeywords": { "type": "array", "items": { "type": "string" } },
+				"AdditionalKeywords": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"AIPerceptibleOnRelease": { "type": "boolean" },
-				"AppliedModifiers": { "type": "array", "items": { "type": "string" } },
+				"AppliedModifiers": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"CanBeDropped": { "type": "boolean" },
 				"CanPistolWhip": { "type": "boolean" },
 				"CheatGroup": { "type": "string" },
@@ -58,7 +69,9 @@
 				"CheatSpawnGroup_Standard": { "type": "boolean" },
 				"CheatSpawnGroup_Tools": { "type": "boolean" },
 				"DetectShots": { "type": "boolean" },
-				"DisplayItemCategoryOnlineTraitsIndex": { "type": "number" },
+				"DisplayItemCategoryOnlineTraitsIndex": {
+					"type": "number"
+				},
 				"ForbidCloseCombat": { "type": "boolean" },
 				"GripAnimType": { "type": "string" },
 				"HarmlessImpact": { "type": "boolean" },
@@ -75,11 +88,26 @@
 				"KinematicWhileCarried": { "type": "boolean" },
 				"LocaKey": { "type": "string" },
 				"MainAnimSetType": { "type": "string" },
-				"ModifierSlot1": { "type": "array", "items": { "type": "string" } },
-				"ModifierSlot2": { "type": "array", "items": { "type": "string" } },
-				"ModifierSlot3": { "type": "array", "items": { "type": "string" } },
-				"ModifierSlot4": { "type": "array", "items": { "type": "string" } },
-				"ModifierSlot5": { "type": "array", "items": { "type": "string" } },
+				"ModifierSlot1": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"ModifierSlot2": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"ModifierSlot3": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"ModifierSlot4": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"ModifierSlot5": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"MugshotIsTransparent": { "type": "boolean" },
 				"NeverInvestigateDistractions": { "type": "boolean" },
 				"PlaceableType": { "type": "string" },
@@ -116,14 +144,22 @@
 				"Rarity": { "type": "string" },
 				"ReverseItemThrowRotationDirection": { "type": "boolean" },
 				"ThrowImpactVisualRadius": { "type": "number" },
-				"Contents": { "type": "array", "items": { "type": "string" } },
+				"Contents": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"ReloadFactorMultiplier": { "type": "number" },
-				"Features_": { "type": "array", "items": { "type": "string" } },
+				"Features_": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"SetFullAutoOperation": { "type": "boolean" },
 				"AudioHighPassFilter": { "type": "number" },
 				"RecoilZMultiplier": { "type": "number" },
 				"ShotsPerMinuteMultiplier": { "type": "number" },
-				"BlindfirePrecisionModifierMultiplier": { "type": "number" },
+				"BlindfirePrecisionModifierMultiplier": {
+					"type": "number"
+				},
 				"OTSCamPrecisionModifierMultiplier": { "type": "number" },
 				"PrecisionMaxDegreeMultiplier": { "type": "number" },
 				"PrecisionMinDegreeMultiplier": { "type": "number" },
@@ -131,8 +167,12 @@
 				"PrecisionRecoveryDelayMultiplier": { "type": "number" },
 				"PrecisionRecoverySpeedMultiplier": { "type": "number" },
 				"PrecisionShotMultiplierMultiplier": { "type": "number" },
-				"PrecisionUnaimedMaxDegreeMultiplier": { "type": "number" },
-				"PrecisionUnaimedMinDegreeMultiplier": { "type": "number" },
+				"PrecisionUnaimedMaxDegreeMultiplier": {
+					"type": "number"
+				},
+				"PrecisionUnaimedMinDegreeMultiplier": {
+					"type": "number"
+				},
 				"RecoilDelayMultiplier": { "type": "number" },
 				"RecoilDelayMultiplier_VR": { "type": "number" },
 				"RecoilEaseTimeMultiplier": { "type": "number" },
@@ -142,7 +182,9 @@
 				"RecoilMaxMultiplier": { "type": "number" },
 				"RecoilMaxMultiplier_VR": { "type": "number" },
 				"RecoilRecoveryFractionMultiplier": { "type": "number" },
-				"RecoilRecoveryFractionMultiplier_VR": { "type": "number" },
+				"RecoilRecoveryFractionMultiplier_VR": {
+					"type": "number"
+				},
 				"RecoilRecoveryTimeMultiplier": { "type": "number" },
 				"RecoilRecoveryTimeMultiplier_VR": { "type": "number" },
 				"RecoilVerticalRangeMultiplier": { "type": "number" },
@@ -151,9 +193,15 @@
 				"RecoilXMultiplier_VR": { "type": "number" },
 				"RecoilZMultiplier_VR": { "type": "number" },
 				"ScopeModePrecisionDegreeMultiplier": { "type": "number" },
-				"SneakMovingPrecisionModifierMultiplier": { "type": "number" },
-				"SneakNotMovingPrecisionModifierMultiplier": { "type": "number" },
-				"StandNotMovingPrecisionModifierMultiplier": { "type": "number" },
+				"SneakMovingPrecisionModifierMultiplier": {
+					"type": "number"
+				},
+				"SneakNotMovingPrecisionModifierMultiplier": {
+					"type": "number"
+				},
+				"StandNotMovingPrecisionModifierMultiplier": {
+					"type": "number"
+				},
 				"ZRecoilDistanceMultiplier": { "type": "number" },
 				"ZRecoilDistanceMultiplier_VR": { "type": "number" },
 				"ZRecoilTimeMultiplier": { "type": "number" },
@@ -162,19 +210,34 @@
 				"AddBulletsPerMagazine": { "type": "number" },
 				"AddExtraPickupMagazines": { "type": "number" },
 				"InitialBulletsModifier": { "type": "number" },
-				"Perks": { "type": "array", "items": { "type": "string" } },
+				"Perks": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"AudioHeadType": { "type": "string" },
 				"AudioTailType": { "type": "string" },
 				"AudioWeaponFamily": { "type": "string" },
-				"ModelBodyPartSelections": { "type": "array", "items": { "type": "number" } },
+				"ModelBodyPartSelections": {
+					"type": "array",
+					"items": { "type": "number" }
+				},
 				"ModelMuzzleExtensionSelection": { "type": "number" },
 				"ModelMuzzleExtensionSkinSelection": { "type": "number" },
-				"ModelSkinSelections": { "type": "array", "items": { "type": "number" } },
-				"ActorConfiguration": { "$ref": "#/definitions/ConfigurationReference" },
+				"ModelSkinSelections": {
+					"type": "array",
+					"items": { "type": "number" }
+				},
+				"ActorConfiguration": {
+					"$ref": "#/definitions/ConfigurationReference"
+				},
 				"AudioFireType": { "type": "string" },
 				"AudioWeaponClass": { "type": "string" },
-				"PrimaryConfiguration": { "$ref": "#/definitions/ConfigurationReference" },
-				"SecondaryConfiguration": { "$ref": "#/definitions/ConfigurationReference" },
+				"PrimaryConfiguration": {
+					"$ref": "#/definitions/ConfigurationReference"
+				},
+				"SecondaryConfiguration": {
+					"$ref": "#/definitions/ConfigurationReference"
+				},
 				"AudioExoticType": { "type": "string" },
 				"AudioImpactType": { "type": "string" },
 				"AudioLowPassFilter": { "type": "number" },
@@ -206,7 +269,10 @@
 				"HitmanAutoreload": { "type": "boolean" },
 				"HitsNumberToFall": { "type": "number" },
 				"ImpactForce": { "type": "number" },
-				"MagazineConfigs": { "type": "array", "items": { "type": "string" } },
+				"MagazineConfigs": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"MuzzleVelocity": { "type": "number" },
 				"OTSCamPrecisionModifier": { "type": "number" },
 				"PrecisionMinDegree": { "type": "number" },
@@ -229,7 +295,10 @@
 				"RecoilVertialRange": { "type": "number" },
 				"RecoilX": { "type": "number" },
 				"RecoilZ": { "type": "number" },
-				"ScopeZoom": { "type": "array", "items": { "type": "string" } },
+				"ScopeZoom": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"ShotsPerMinute": { "type": "number" },
 				"SneakMovingPrecisionModifier": { "type": "number" },
 				"SneakNotMovingPrecisionModifier": { "type": "number" },
@@ -306,7 +375,9 @@
 				"RecoilX_VR": { "type": "number" },
 				"RecoilZ_VR": { "type": "number" },
 				"ReloadFactor": { "type": "number" },
-				"ScopedPrecisionShotCameraSpeedMultiplier": { "type": "number" },
+				"ScopedPrecisionShotCameraSpeedMultiplier": {
+					"type": "number"
+				},
 				"ScopeFOV": { "type": "number" },
 				"ScopeFOV_VR": { "type": "number" },
 				"ScopeModePrecisionDegree": { "type": "number" },
@@ -335,7 +406,10 @@
 				"DragCorrectionTimeMultiplier": { "type": "number" },
 				"PulseIncreaseOnShootingMultiplier": { "type": "number" },
 				"AdditionalAmmo": { "type": "number" },
-				"TargetMagazineTags": { "type": "array", "items": { "type": "string" } },
+				"TargetMagazineTags": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"DamageFarMultiplier": { "type": "number" },
 				"DamageMediumMultiplier": { "type": "number" },
 				"DamageNearMultiplier": { "type": "number" },
@@ -356,9 +430,15 @@
 				"BodyPartModifierTorsoMultiplier": { "type": "number" },
 				"AmmoImpactEffect": { "type": "string" },
 				"AmmoInFlightEffect": { "type": "string" },
-				"Behaviours": { "type": "array", "items": { "type": "string" } },
+				"Behaviours": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"GravityOverride": { "type": "number" },
-				"ImpactEffects": { "type": "array", "items": { "type": "string" } },
+				"ImpactEffects": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"ScopeType": { "type": "number" },
 				"UIKey": { "type": "string" },
 				"DeathContext": { "type": "string" },
@@ -380,16 +460,30 @@
 				"ShockwavePropagationSpeed": { "type": "number" },
 				"TargetStrength": { "type": "number" },
 				"Type": { "type": "string" },
-				"SetModelBodyPartSelections": { "type": "array", "items": { "type": "number" } },
+				"SetModelBodyPartSelections": {
+					"type": "array",
+					"items": { "type": "number" }
+				},
 				"SetModelMuzzleExtensionSelection": { "type": "number" },
-				"SetModelMuzzleExtensionSkinSelection": { "type": "number" },
+				"SetModelMuzzleExtensionSkinSelection": {
+					"type": "number"
+				},
 				"SetModelScopeSelection": { "type": "number" },
 				"SetModelScopeSkinSelection": { "type": "number" },
-				"SetModelSkinSelections": { "type": "array", "items": { "type": "number" } },
+				"SetModelSkinSelections": {
+					"type": "array",
+					"items": { "type": "number" }
+				},
 				"Hint_": { "type": "string" },
-				"Tags_": { "type": "array", "items": { "type": "string" } },
+				"Tags_": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"SetSilenceRating": { "type": "string" },
-				"SetScopeZoom": { "type": "array", "items": { "type": "string" } },
+				"SetScopeZoom": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"MuzzleVelocityMultiplier": { "type": "number" },
 				"HealthPercentTimeoutMultiplier": { "type": "number" },
 				"HealthPercentToFallMultiplier": { "type": "number" },
@@ -410,8 +504,14 @@
 				"BurstAngleHMultiplier": { "type": "number" },
 				"BurstAngleVMultiplier": { "type": "number" },
 				"BurstRandomizationFactorMultiplier": { "type": "number" },
-				"Items": { "type": "array", "items": { "type": "string" } },
-				"Guids": { "type": "array", "items": { "type": "string" } },
+				"Items": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"Guids": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"_popdensitycomment": { "type": "string" }
 			},
 			"title": "Unlockable"
@@ -441,7 +541,10 @@
 				"HitsNumberTimeout": { "type": "number" },
 				"ImpactForce": { "type": "number" },
 				"InitialMagazines": { "type": "number" },
-				"MagazineConfigs": { "type": "array", "items": { "type": "string" } },
+				"MagazineConfigs": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"MuzzleVelocity": { "type": "number" },
 				"OTSCamPrecisionModifier": { "type": "number" },
 				"PointShootingTagTime": { "type": "number" },
@@ -468,7 +571,10 @@
 				"RecoilVertialRange": { "type": "number" },
 				"RecoilX": { "type": "number" },
 				"RecoilZ": { "type": "number" },
-				"ScopeZoom": { "type": "array", "items": { "type": "string" } },
+				"ScopeZoom": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"ShotsPerMinute": { "type": "number" },
 				"SneakMovingPrecisionModifier": { "type": "number" },
 				"SneakNotMovingPrecisionModifier": { "type": "number" },
@@ -518,7 +624,10 @@
 				"MaxRange": { "type": "number" },
 				"MuzzleEnergy": { "type": "number" },
 				"PacifyTarget": { "type": "boolean" },
-				"Perks": { "type": "array", "items": { "type": "string" } },
+				"Perks": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"Piercing": { "type": "boolean" },
 				"PointShootingAllowed": { "type": "boolean" },
 				"PointShootingCoolDownTime": { "type": "number" },
@@ -546,7 +655,9 @@
 				"RecoilX_VR": { "type": "number" },
 				"RecoilZ_VR": { "type": "number" },
 				"ReloadFactor": { "type": "number" },
-				"ScopedPrecisionShotCameraSpeedMultiplier": { "type": "number" },
+				"ScopedPrecisionShotCameraSpeedMultiplier": {
+					"type": "number"
+				},
 				"ScopeFOV": { "type": "number" },
 				"ScopeFOV_VR": { "type": "number" },
 				"ScopeModePrecisionDegree": { "type": "number" },
@@ -560,7 +671,10 @@
 			"title": "Configuration"
 		},
 		"ConfigurationReference": {
-			"anyOf": [{ "$ref": "#/definitions/Configuration" }, { "type": "string" }],
+			"anyOf": [
+				{ "$ref": "#/definitions/Configuration" },
+				{ "type": "string" }
+			],
 			"title": "ConfigurationReference"
 		}
 	}

@@ -1,0 +1,172 @@
+{
+	"factory": "[assembly:/templates/gameplay/ai2/actors.template?/npcactor.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/templates/gameplay/ai2/actors.template?/npcactor.entitytemplate].pc_entityblueprint",
+	"patch": [
+		{
+			"AddEntity": [
+				"cafe3f97ea456b82",
+				{
+					"parent": "cafee66c8c3ff219",
+					"name": "AIModifierActor",
+					"factory": "[modules:/zaimodifieractor.class].pc_entitytype",
+					"blueprint": "[modules:/zaimodifieractor.class].pc_entityblueprint",
+					"properties": {
+						"m_pActor": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafee66c8c3ff219",
+				{
+					"parent": "0594561be5ddfb63",
+					"name": "_ChaosMod_FollowPlayerHelper",
+					"factory": "[modules:/zentity.class].pc_entitytype",
+					"blueprint": "[modules:/zentity.class].pc_entityblueprint",
+					"properties": {
+						"m_rAIModifier": {
+							"type": "SEntityTemplateReference",
+							"value": "cafe3f97ea456b82"
+						}
+					},
+					"inputForwardings": {
+						"StartFollowHitman": {
+							"SetTrue": ["cafe42346f7f43ab"]
+						},
+						"StopFollowHitman": {
+							"SetFalse": ["cafe42346f7f43ab"]
+						}
+					},
+					"propertyAliases": {
+						"m_fMinTetherRange": [
+							{
+								"originalProperty": "m_fMinTetherRange",
+								"originalEntity": "cafe1dc895b0df58"
+							}
+						],
+						"m_fMaxTetherRange": [
+							{
+								"originalProperty": "m_fMaxTetherRange",
+								"originalEntity": "cafe1dc895b0df58"
+							}
+						],
+						"m_fMaxSightDistance": [
+							{
+								"originalProperty": "m_fMaxSightDistance",
+								"originalEntity": "cafe1dc895b0df58"
+							}
+						],
+						"m_eMaxMoveSpeed": [
+							{
+								"originalProperty": "m_eMaxMoveSpeed",
+								"originalEntity": "cafe1dc895b0df58"
+							}
+						],
+						"m_sMatch": [
+							{
+								"originalProperty": "m_sMatch",
+								"originalEntity": "cafe1dc895b0df58"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe00ae5d3d0f44",
+				{
+					"parent": "cafee66c8c3ff219",
+					"name": "BehaviorPromoter",
+					"factory": "[modules:/zbehaviorpromoterentity.class].pc_entitytype",
+					"blueprint": "[modules:/zbehaviorpromoterentity.class].pc_entityblueprint",
+					"properties": {
+						"m_pBehavior": {
+							"type": "SEntityTemplateReference",
+							"value": "cafe1dc895b0df58"
+						},
+						"m_pActor": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe1dc895b0df58",
+				{
+					"parent": "cafee66c8c3ff219",
+					"name": "FollowHitmanBehavior",
+					"factory": "[modules:/zfollowhitmanbehaviorentity.class].pc_entitytype",
+					"blueprint": "[modules:/zfollowhitmanbehaviorentity.class].pc_entityblueprint",
+					"properties": {
+						"m_fMinTetherRange": {
+							"type": "float32",
+							"value": 2
+						},
+						"m_fMaxTetherRange": {
+							"type": "float32",
+							"value": 3.5
+						},
+						"m_fMaxSightDistance": {
+							"type": "float32",
+							"value": 999
+						},
+						"m_fWarnDistance": {
+							"type": "float32",
+							"value": 10
+						},
+						"m_fMaxIdleTime": {
+							"type": "float32",
+							"value": 10
+						},
+						"m_fMaxFollowTime": {
+							"type": "float32",
+							"value": 600
+						},
+						"m_sMatch": {
+							"type": "ZString",
+							"value": "BT_AMBIENCE"
+						},
+						"m_eMaxMoveSpeed": {
+							"type": "EMoveSpeed",
+							"value": "MS_Flash"
+						},
+						"m_conditions": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": ["cafe42346f7f43ab"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe42346f7f43ab",
+				{
+					"parent": "cafee66c8c3ff219",
+					"name": "ValueBool_EnableFollow",
+					"factory": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entitytype",
+					"blueprint": "[assembly:/_pro/design/logic/valuebool.template?/valuebool_basic.entitytemplate].pc_entityblueprint",
+					"properties": {
+						"m_bValue": { "type": "bool", "value": false }
+					},
+					"events": {
+						"OnTrue": {
+							"Promote": ["cafe00ae5d3d0f44"],
+							"Set": ["cafe3f97ea456b82"]
+						},
+						"OnFalse": { "Clear": ["cafe3f97ea456b82"] }
+					}
+				}
+			]
+		}
+	],
+	"patchVersion": 7
+}

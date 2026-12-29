@@ -1,0 +1,406 @@
+{
+	"factory": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entitytype",
+	"blueprint": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entityblueprint",
+	"subType": "template",
+	"rootEntity": "000000000000f000",
+	"subEntities": {
+		"000000000000f000": {
+			"parent": null,
+			"name": "_AreaEffect_Poison_ROOT",
+			"factory": "[modules:/zspatialentity.class].pc_entitytype",
+			"blueprint": "[modules:/zspatialentity.class].pc_entityblueprint",
+			"inputForwardings": {
+				"Start": { "In": ["000000000000f00c"] }
+			},
+			"propertyAliases": {
+				"m_vGlobalSize": [
+					{
+						"originalProperty": "m_vGlobalSize",
+						"originalEntity": "000000000000f005"
+					}
+				],
+				"m_ParticleColorRangeStart": [
+					{
+						"originalProperty": "m_ParticleColorRangeStart",
+						"originalEntity": "000000000000f008"
+					}
+				],
+				"m_ParticleColorRangeEnd": [
+					{
+						"originalProperty": "m_ParticleColorRangeEnd",
+						"originalEntity": "000000000000f008"
+					}
+				],
+				"m_rTarget": [
+					{
+						"originalProperty": "m_rTarget",
+						"originalEntity": "000000000000f001"
+					}
+				]
+			}
+		},
+		"000000000000f001": {
+			"parent": "000000000000f000",
+			"name": "ActHelper_Poison01",
+			"factory": "[assembly:/_pro/design/gamecore/acthelpers.template?/acthelper_poison.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/design/gamecore/acthelpers.template?/acthelper_poison.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_nTimeLimit": { "type": "float32", "value": 2 },
+				"m_nTimeLimit2": { "type": "float32", "value": 2 },
+				"m_nTimeLimit3": { "type": "float32", "value": 2 },
+				"m_nTimeLimit4": { "type": "float32", "value": 2 },
+				"m_bValueresetpoison": { "type": "bool", "value": false },
+				"m_rTarget": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000e001"
+				}
+			}
+		},
+		"000000000000f002": {
+			"parent": "000000000000f000",
+			"name": "VariantConverter_void_",
+			"factory": "[modules:/zhm5variantconverterentity_void.class].pc_entitytype",
+			"blueprint": "[modules:/zhm5variantconverterentity_void.class].pc_entityblueprint",
+			"events": {
+				"Value": { "TriggerPoison": ["000000000000f001"] }
+			}
+		},
+		"000000000000f003": {
+			"parent": "000000000000f000",
+			"name": "SignalFork_IActor",
+			"factory": "[modules:/zsignalforkentity_iactor.class].pc_entitytype",
+			"blueprint": "[modules:/zsignalforkentity_iactor.class].pc_entityblueprint",
+			"events": {
+				"Out01": { "SetIActor": ["000000000000f001"] },
+				"Out02": { "Variant": ["000000000000f002"] }
+			}
+		},
+		"000000000000f004": {
+			"parent": "000000000000f000",
+			"name": "ActorPickerEffectReference",
+			"factory": "[modules:/zactorpickereffectreference.class].pc_entitytype",
+			"blueprint": "[modules:/zactorpickereffectreference.class].pc_entityblueprint",
+			"events": { "OnIActor": { "In": ["000000000000f003"] } }
+		},
+		"000000000000f005": {
+			"parent": "000000000000f000",
+			"name": "VolumeBox",
+			"factory": "[modules:/zboxvolumeentity.class].pc_entitytype",
+			"blueprint": "[modules:/zboxvolumeentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0.013277 },
+						"rotation": { "x": -0, "y": 0, "z": -0 }
+					}
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f000"
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": { "x": 4, "y": 4, "z": 4 }
+				}
+			}
+		},
+		"000000000000f006": {
+			"parent": "000000000000f000",
+			"name": "ActorPicker",
+			"factory": "[modules:/zactorpicker.class].pc_entitytype",
+			"blueprint": "[modules:/zactorpicker.class].pc_entityblueprint",
+			"properties": {
+				"m_aEnterEffects": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["000000000000f004"]
+				},
+				"m_aVolumes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["000000000000f005"]
+				},
+				"m_aCurrentEffects": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["000000000000f004"]
+				}
+			}
+		},
+		"000000000000f007": {
+			"parent": "000000000000f000",
+			"name": "ActorCounter",
+			"factory": "[modules:/zactorcounter.class].pc_entitytype",
+			"blueprint": "[modules:/zactorcounter.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0.070428 },
+						"rotation": { "x": -0, "y": 0, "z": -0 }
+					}
+				},
+				"m_aVolumes": {
+					"type": "TArray<SEntityTemplateReference>",
+					"value": ["000000000000f005"]
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f000",
+					"postInit": true
+				}
+			},
+			"events": { "ActorEntered": { "Pick": ["000000000000f006"] } }
+		},
+		"000000000000f008": {
+			"parent": "000000000000f000",
+			"name": "FX_PB_Smoke",
+			"factory": "[assembly:/_pro/effects/templates/smoke/fx_smoke.template?/fx_pb_smoke.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/effects/templates/smoke/fx_smoke.template?/fx_pb_smoke.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"m_vGravity": {
+					"type": "SVector3",
+					"value": { "x": 0, "y": 0, "z": 0.05000000074505806 }
+				},
+				"m_fFriction": { "type": "float32", "value": 100 },
+				"m_fParticleSizeMin": { "type": "float32", "value": 20 },
+				"m_fParticleSizeMax": { "type": "float32", "value": 30 },
+				"m_FixedAlpha": { "type": "float32", "value": 0.5 },
+				"SizeAddMax": { "type": "float32", "value": 90 },
+				"m_fTimeToLiveSecondsMin": {
+					"type": "float32",
+					"value": 2
+				},
+				"m_fTimeToLiveSecondsMax": {
+					"type": "float32",
+					"value": 3
+				},
+				"m_fMotionStretchFactor": {
+					"type": "float32",
+					"value": 5
+				},
+				"m_ParticleColorRangeStart": {
+					"type": "SColorRGB",
+					"value": "#acd373"
+				},
+				"m_ParticleColorRangeEnd": {
+					"type": "SColorRGB",
+					"value": "#acd373"
+				},
+				"SizeAddMin": { "type": "float32", "value": 10 },
+				"AlphaCurve": {
+					"type": "ZCurve",
+					"value": {
+						"data": [
+							[
+								0, 0, 0, 0, -0.21460182964801788,
+								0.7146018147468567,
+								0.000000000000000048090179775077144, 0
+							],
+							[
+								0.02083333395421505, 0.5, 0, 0,
+								-0.21460182964801788, -0.07079632580280304,
+								0.7853981852531433, 0.5
+							],
+							[0.0416666679084301, 1, 0, 0, 0, 0, 0, 1],
+							[
+								0.6995614171028137, 1, 0, 0,
+								0.21460182964801788, -0.7146018147468567,
+								-0.000000000000000048090179775077144, 1
+							],
+							[
+								0.8497806787490845, 0.5, 0, 0,
+								0.21460182964801788, 0.07079632580280304,
+								-0.7853981852531433, 0.5
+							],
+							[1, 0, 0, 0, 0, 0, 0, 0]
+						]
+					}
+				}
+			}
+		},
+		"000000000000f009": {
+			"parent": "000000000000f000",
+			"name": "FX_PR_Smoke_Wispy_Generic_4t_8x4",
+			"factory": "[assembly:/_pro/effects/templates/particlerenderers/fx_pr_smoke.template?/fx_pr_smoke_wispy_generic_4t_8x4.entitytemplate].pc_entitytype",
+			"blueprint": "[assembly:/_pro/effects/templates/particlerenderers/fx_pr_smoke.template?/fx_pr_smoke_wispy_generic_4t_8x4.entitytemplate].pc_entityblueprint",
+			"properties": {
+				"Translucency": { "type": "float32", "value": 1 },
+				"SortParticles": { "type": "bool", "value": false },
+				"Diffusion": { "type": "float32", "value": 0 },
+				"Detail": { "type": "float32", "value": 0 },
+				"FlowTurbulenceStart": { "type": "float32", "value": 1 },
+				"FlowTurbulenceEnd": { "type": "float32", "value": 3 },
+				"AlphaErosion": { "type": "float32", "value": 0 },
+				"AlphaIntersection": { "type": "float32", "value": 15 }
+			}
+		},
+		"000000000000f00a": {
+			"parent": "000000000000f000",
+			"name": "ParticleEmitterBox_Steam_Rolling",
+			"factory": "[modules:/zparticleemitterboxentity.class].pc_entitytype",
+			"blueprint": "[modules:/zparticleemitterboxentity.class].pc_entityblueprint",
+			"properties": {
+				"m_mTransform": {
+					"type": "SMatrix43",
+					"value": {
+						"position": { "x": 0, "y": 0, "z": 0 },
+						"rotation": { "x": -0, "y": 0, "z": -0 }
+					}
+				},
+				"m_ParticleController": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f008"
+				},
+				"m_ParticleRender": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f009"
+				},
+				"m_vGlobalSize": {
+					"type": "SVector3",
+					"value": { "x": 0, "y": 0, "z": 0 }
+				},
+				"m_fSpeedMax": { "type": "float32", "value": 1 },
+				"m_fSpeedMin": { "type": "float32", "value": 1 },
+				"m_bEnabled": { "type": "bool", "value": false },
+				"m_eRoomBehaviour": {
+					"type": "ZSpatialEntity.ERoomBehaviour",
+					"value": "ROOM_DYNAMIC"
+				},
+				"m_fParticlesPerSecond": {
+					"type": "float32",
+					"value": 32
+				},
+				"m_fFixedEmissionCount": { "type": "float32", "value": 0 },
+				"m_fParticlesPerSecondMax": {
+					"type": "float32",
+					"value": 40
+				},
+				"m_eSpawnMode": {
+					"type": "eParticleEmitterBoxEntity_SpawnModes",
+					"value": "BOX_SPAWNMODE_ELLIPSOID_INSIDE"
+				},
+				"m_fEmissionCameraProximity": {
+					"type": "float32",
+					"value": 30
+				},
+				"m_fOuterConeAngle": { "type": "float32", "value": 15 },
+				"m_ParticleShaderParameters": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f009"
+				},
+				"m_eidParent": {
+					"type": "SEntityTemplateReference",
+					"value": "000000000000f000"
+				},
+				"m_fEmissionTimeSeconds": { "type": "float32", "value": 1 }
+			}
+		},
+		"000000000000e000": {
+			"parent": "000000000000f000",
+			"name": "Keywords",
+			"factory": "[modules:/zentity.class].pc_entitytype",
+			"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+		},
+		"000000000000e001": {
+			"parent": "000000000000e000",
+			"name": "Keyword_ITEM_POISON_SICK",
+			"factory": "[modules:/zkeywordentity.class].pc_entitytype",
+			"blueprint": "[modules:/zkeywordentity.class].pc_entityblueprint",
+			"properties": {
+				"m_sKeyword": {
+					"type": "ZString",
+					"value": "ITEM_POISON_SICK"
+				}
+			}
+		},
+		"000000000000e002": {
+			"parent": "000000000000e000",
+			"name": "Keyword_ITEM_POISON_SEDATIVE",
+			"factory": "[modules:/zkeywordentity.class].pc_entitytype",
+			"blueprint": "[modules:/zkeywordentity.class].pc_entityblueprint",
+			"properties": {
+				"m_sKeyword": {
+					"type": "ZString",
+					"value": "ITEM_POISON_SEDATIVE"
+				}
+			}
+		},
+		"000000000000e003": {
+			"parent": "000000000000e000",
+			"name": "Keyword_ITEM_POISON_SLOW",
+			"factory": "[modules:/zkeywordentity.class].pc_entitytype",
+			"blueprint": "[modules:/zkeywordentity.class].pc_entityblueprint",
+			"properties": {
+				"m_sKeyword": {
+					"type": "ZString",
+					"value": "ITEM_POISON_SLOW"
+				}
+			}
+		},
+		"000000000000e004": {
+			"parent": "000000000000e000",
+			"name": "Keyword_ITEM_POISON_FAST",
+			"factory": "[modules:/zkeywordentity.class].pc_entitytype",
+			"blueprint": "[modules:/zkeywordentity.class].pc_entityblueprint",
+			"properties": {
+				"m_sKeyword": {
+					"type": "ZString",
+					"value": "ITEM_POISON_FAST"
+				}
+			}
+		},
+		"000000000000f00b": {
+			"parent": "000000000000f000",
+			"name": "DisableTimer",
+			"factory": "[modules:/ztimerentity.class].pc_entitytype",
+			"blueprint": "[modules:/ztimerentity.class].pc_entityblueprint",
+			"properties": {
+				"m_bEnabled": { "type": "bool", "value": false },
+				"m_nInterval": { "type": "int32", "value": 5000 }
+			},
+			"events": {
+				"TimeOut": {
+					"Disable": ["000000000000f007"],
+					"Deactivate": ["000000000000f00a"]
+				}
+			}
+		},
+		"000000000000f00c": {
+			"parent": "000000000000f000",
+			"name": "CentralTrigger",
+			"factory": "[modules:/zsignalpipeentity_void.class].pc_entitytype",
+			"blueprint": "[modules:/zsignalpipeentity_void.class].pc_entityblueprint",
+			"events": {
+				"Out": {
+					"Enable": ["000000000000f007"],
+					"Activate": ["000000000000f00a"],
+					"Start": ["000000000000f00b"]
+				}
+			}
+		}
+	},
+	"propertyOverrides": [],
+	"overrideDeletes": [],
+	"pinConnectionOverrides": [],
+	"pinConnectionOverrideDeletes": [],
+	"externalScenes": [],
+	"quickEntityVersion": 3.2,
+	"extraFactoryReferences": [],
+	"extraBlueprintReferences": [],
+	"comments": [
+		{
+			"parent": "000000000000f000",
+			"name": "CPP",
+			"text": "ZPoisonAOEDamageEffectBase"
+		},
+		{
+			"parent": "000000000000f000",
+			"name": "TEMP",
+			"text": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entitytype"
+		},
+		{
+			"parent": "000000000000f000",
+			"name": "TBLU",
+			"text": "[assembly:/_pro/chaosmod/areaeffect_poison.entitytemplate].pc_entityblueprint"
+		}
+	]
+}
