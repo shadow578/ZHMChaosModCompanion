@@ -1,7 +1,9 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"type": "object",
-	"patternProperties": { "^.*$": { "$ref": "#/definitions/Unlockable" } },
+	"patternProperties": {
+		"^.*$": { "$ref": "#/definitions/Unlockable" }
+	},
 	"definitions": {
 		"Unlockable": {
 			"type": "object",
@@ -10,7 +12,9 @@
 				"Guid": { "type": "string" },
 				"Type": { "type": "string" },
 				"Subtype": { "type": "string" },
-				"ImageId": { "anyOf": [{ "type": "null" }, { "type": "string" }] },
+				"ImageId": {
+					"anyOf": [{ "type": "null" }, { "type": "string" }]
+				},
 				"RMTPrice": { "type": "integer" },
 				"GamePrice": { "type": "integer" },
 				"IsPurchasable": { "type": "boolean" },
@@ -19,7 +23,9 @@
 				"Capabilities": { "type": "array", "items": {} },
 				"Qualities": { "$ref": "#/definitions/Qualities" },
 				"Properties": { "$ref": "#/definitions/Properties" },
-				"Rarity": { "anyOf": [{ "type": "null" }, { "type": "string" }] },
+				"Rarity": {
+					"anyOf": [{ "type": "null" }, { "type": "string" }]
+				},
 				"UnlockOrder": { "type": "integer" }
 			}
 		},
@@ -38,8 +44,14 @@
 				"Order": { "type": "integer" },
 				"ProgressionKey": { "type": "string" },
 				"Season": { "type": "integer" },
-				"RequiredResources": { "type": "array", "items": { "type": "string" } },
-				"Entitlements": { "type": "array", "items": { "type": "string" } },
+				"RequiredResources": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"Entitlements": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"ParentLocation": { "type": "string" },
 				"GameChangers": { "type": "array", "items": {} },
 				"CreateContractId": { "type": "string" },
@@ -52,7 +64,10 @@
 				"UpcomingKey": { "type": "string" },
 				"LimitedLoadout": { "type": "boolean" },
 				"NormalLoadoutUnlock": { "type": "string" },
-				"Unlocks": { "type": "array", "items": { "type": "string" } },
+				"Unlocks": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"Rarity": { "type": "string" },
 				"LoadoutSlot": { "type": "string" },
 				"IsConsumable": { "type": "boolean" },
@@ -63,14 +78,25 @@
 				"UnlockOrder": { "type": "integer" },
 				"Location": { "type": "string" },
 				"UnlockedByDefault": { "type": "boolean" },
-				"Equip": { "type": "array", "items": { "type": "string" } },
-				"GameAssets": { "type": "array", "items": { "type": "string" } },
-				"RepositoryAssets": { "type": "array", "items": { "type": "string" } },
+				"Equip": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"GameAssets": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
+				"RepositoryAssets": {
+					"type": "array",
+					"items": { "type": "string" }
+				},
 				"Gameplay": { "$ref": "#/definitions/Gameplay" },
 				"AlwaysAdd": { "type": "boolean" },
 				"BlacklistedByDefault": { "type": "boolean" },
 				"IsContainer": { "type": "boolean" },
-				"LoadoutSettings": { "$ref": "#/definitions/LoadoutSettings" },
+				"LoadoutSettings": {
+					"$ref": "#/definitions/LoadoutSettings"
+				},
 				"Perks": { "type": "array", "items": { "type": "string" } }
 			}
 		},
@@ -92,7 +118,9 @@
 			}
 		},
 		"Qualities": { "type": "object" },
-		"Quality": { "anyOf": [{ "type": "integer" }, { "type": "string" }] }
+		"Quality": {
+			"anyOf": [{ "type": "integer" }, { "type": "string" }]
+		}
 	},
 	"additionalProperties": false
 }

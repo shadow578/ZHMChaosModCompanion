@@ -805,7 +805,11 @@
 								},
 								"value": {}
 							},
-							"required": ["platform", "property_name", "value"],
+							"required": [
+								"platform",
+								"property_name",
+								"value"
+							],
 							"type": "object"
 						}
 					},
@@ -834,7 +838,9 @@
 							"type": "array"
 						}
 					},
-					"required": ["PatchPlatformSpecificArrayPropertyValue"],
+					"required": [
+						"PatchPlatformSpecificArrayPropertyValue"
+					],
 					"type": "object"
 				},
 				{
@@ -884,7 +890,9 @@
 							"type": "string"
 						}
 					},
-					"required": ["RemovePlatformSpecificPropertiesForPlatform"],
+					"required": [
+						"RemovePlatformSpecificPropertiesForPlatform"
+					],
 					"type": "object"
 				},
 				{
@@ -1019,7 +1027,9 @@
 							"type": "array"
 						}
 					},
-					"required": ["RemoveAllInputCopyConnectionsForTrigger"],
+					"required": [
+						"RemoveAllInputCopyConnectionsForTrigger"
+					],
 					"type": "object"
 				},
 				{
@@ -1091,7 +1101,9 @@
 							"type": "array"
 						}
 					},
-					"required": ["RemoveAllOutputCopyConnectionsForPropagate"],
+					"required": [
+						"RemoveAllOutputCopyConnectionsForPropagate"
+					],
 					"type": "object"
 				},
 				{
@@ -1100,7 +1112,9 @@
 							"type": "string"
 						}
 					},
-					"required": ["RemoveAllOutputCopyConnectionsForOutput"],
+					"required": [
+						"RemoveAllOutputCopyConnectionsForOutput"
+					],
 					"type": "object"
 				},
 				{

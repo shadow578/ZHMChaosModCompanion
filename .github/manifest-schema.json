@@ -1,6 +1,13 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"required": ["id", "name", "description", "authors", "version", "frameworkVersion"],
+	"required": [
+		"id",
+		"name",
+		"description",
+		"authors",
+		"version",
+		"frameworkVersion"
+	],
 	"allOf": [
 		{
 			"properties": {
@@ -107,7 +114,11 @@
 												"type": "string"
 											}
 										},
-										"required": ["type", "name", "group"],
+										"required": [
+											"type",
+											"name",
+											"group"
+										],
 										"type": "object"
 									},
 									{
@@ -135,7 +146,11 @@
 												"type": "string"
 											}
 										},
-										"required": ["type", "name", "condition"],
+										"required": [
+											"type",
+											"name",
+											"condition"
+										],
 										"type": "object"
 									},
 									{
