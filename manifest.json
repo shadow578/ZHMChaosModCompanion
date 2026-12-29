@@ -4,7 +4,7 @@
 	"description": "The SMF companion mod for the Hitman 3 ChaosMod.",
 	"authors": ["shadow587"],
 	"version": "1.5.1",
-	"frameworkVersion": "3.0.10",
+	"frameworkVersion": "3.0.8",
 	"url": "https://github.com/shadow578/ZHMChaosModCompanion",
 	"conditions": { "supportedGames": ["h3"] },
 	"data": {
